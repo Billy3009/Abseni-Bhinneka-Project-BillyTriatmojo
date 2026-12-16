@@ -32,31 +32,9 @@ public function dashboard()
     }
 
     // Dashboard khusus Guru
-if ($user->role === 'guru') {
-    $jadwals = JadwalPelajaran::with([
-        'mataPelajaran',
-        'guru',
-    ])
-        ->where('guru_id', $user->id)
-        ->orderBy('hari')
-        ->orderBy('jam_mulai')
-        ->get();
-
-    $jadwalIds = $jadwals->pluck('id');
-
-    $sesiAktif = SesiAbsensi::with('jadwalPelajaran.mataPelajaran')
-        ->whereIn('jadwal_pelajaran_id', $jadwalIds)
-        ->where('status', 'aktif')
-        ->where('berakhir_at', '>', now())
-        ->latest('mulai_at')
-        ->get();
-
-    return view('guru.dashboard', compact(
-        'user',
-        'jadwals',
-        'sesiAktif'
-    ));
-}
+    if ($user->role === 'guru') {
+        return redirect()->route('guru.dashboard');
+    }
 
     // Dashboard khusus Kepala Sekolah
     if ($user->role === 'kepala_sekolah') {
@@ -65,10 +43,8 @@ if ($user->role === 'guru') {
 
     // Dashboard khusus Siswa
     if ($user->role === 'siswa') {
-        return view('siswa.dashboard');
+        return redirect()->route('siswa.dashboard');
     }
-
-    abort(403, 'Role pengguna tidak dikenali.');
 }
 
 

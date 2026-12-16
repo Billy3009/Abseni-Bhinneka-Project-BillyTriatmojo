@@ -290,6 +290,29 @@ required>
 
 <label class="form-label">
 
+
+<div class="mb-3">
+
+    <label class="form-label">
+        Email Aktif
+    </label>
+
+    <input
+        type="email"
+        name="email"
+        class="form-control"
+        placeholder="contoh@gmail.com"
+        value="{{ old('email') }}"
+        autocomplete="email"
+        required
+    >
+
+    <small class="text-muted">
+        Gunakan email aktif untuk verifikasi dan pemulihan password.
+    </small>
+
+</div>
+
 Password
 
 </label>

@@ -29,4 +29,9 @@ class AbsensiGuru extends Model
     {
         return $this->belongsTo(User::class);
     }
+    
+    public function getJamAttribute()
+{
+    return $this->attributes['waktu'] ?? null;
+}
 }

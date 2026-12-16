@@ -14,6 +14,8 @@ class AbsensiMurid extends Model
         'siswa_id',
         'status',
         'waktu_absen',
+        'keterangan',
+        'diubah_oleh',
     ];
 
     protected function casts(): array

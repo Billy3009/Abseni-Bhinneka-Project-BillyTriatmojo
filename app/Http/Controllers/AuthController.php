@@ -23,45 +23,47 @@ class AuthController extends Controller
             'password' => 'required',
         ]);
 
-        if (!Auth::attempt([
-            'username' => $request->username,
-            'password' => $request->password,
-        ])) {
+        $credentials = $request->only('username', 'password');
 
+        if (!Auth::attempt($credentials)) {
             return back()->with(
                 'error',
                 'Username atau Password salah.'
             );
         }
 
+        // Regenerasi session setelah login
+        $request->session()->regenerate();
+
         $user = Auth::user();
 
         // Cek status akun
-        if ($user->status == 'pending') {
-
+        if ($user->status === 'pending') {
             Auth::logout();
+            $request->session()->invalidate();
+            $request->session()->regenerateToken();
 
-            return back()->with(
+            return redirect()->route('login')->with(
                 'error',
-                '⏳ Akun Anda masih menunggu persetujuan Admin.'
+                'Akun Anda masih menunggu persetujuan Admin.'
             );
         }
 
-        if ($user->status == 'ditolak') {
-
+        if ($user->status === 'ditolak') {
             Auth::logout();
+            $request->session()->invalidate();
+            $request->session()->regenerateToken();
 
-            return back()->with(
+            return redirect()->route('login')->with(
                 'error',
-                '❌ Akun Anda ditolak oleh Admin.'
+                'Akun Anda ditolak oleh Admin.'
             );
         }
 
+        // Login berhasil
         return redirect()->route('dashboard');
     }
 
-   
-   
     // Proses register
     public function register(Request $request)
     {
@@ -69,22 +71,21 @@ class AuthController extends Controller
             'nik_nip_nis' => 'required|max:30',
             'name' => 'required|max:255',
             'username' => 'required|max:50|unique:users,username',
+            'email' => 'required|email|max:255|unique:users,email',
             'password' => 'required|confirmed|min:6',
+        ], [
+            'email.required' => 'Email wajib diisi.',
+            'email.email' => 'Format email tidak valid.',
+            'email.unique' => 'Email sudah terdaftar.',
         ]);
 
         User::create([
             'name' => $request->name,
             'username' => $request->username,
-
-            // Role otomatis menjadi siswa
+            'email' => $request->email,
             'role' => 'siswa',
-
             'nik_nip_nis' => $request->nik_nip_nis,
             'status' => 'pending',
-
-            // Email sementara
-            'email' => $request->username . '@absensi.com',
-
             'password' => Hash::make($request->password),
         ]);
 
@@ -93,6 +94,4 @@ class AuthController extends Controller
             'Registrasi berhasil! Silakan tunggu persetujuan Admin.'
         );
     }
-
-
 }

@@ -221,42 +221,47 @@ a:hover{
 
             </div>
 
-            <div class="mb-3">
+            
+<div class="mb-3">
 
-                <label class="form-label">
+<label class="form-label">
+    Password
+</label>
 
-                    Password
+<div class="password-box">
 
-                </label>
+    <input
+        type="password"
+        id="password"
+        name="password"
+        class="form-control"
+        placeholder="Masukkan Password"
+        required
+        autocomplete="current-password">
 
-                <div class="password-box">
+    <i class="bi bi-eye" id="eye"></i>
 
-                <input
-    type="password"
-    id="password"
-    name="password"
-    class="form-control"
-    placeholder="Masukkan Password"
-    required
-    autocomplete="current-password">
+</div>
 
-                    <i class="bi bi-eye" id="eye"></i>
+</div>
 
-                </div>
+<!-- TAMBAHKAN INI -->
+<div class="text-end mb-3">
 
-            </div>
+<a href="{{ route('password.request') }}">Lupa Password?</a>
 
-            <div class="form-check mb-4">
+</div>
 
-                <input class="form-check-input" type="checkbox">
+<div class="form-check mb-4">
 
-                <label class="form-check-label">
+<input class="form-check-input" type="checkbox">
 
-                    Ingat Saya
+<label class="form-check-label">
+    Ingat Saya
+</label>
 
-                </label>
+</div>
 
-            </div>
 
             <button type="submit" class="btn btn-primary w-100 btn-login">
     <i class="bi bi-box-arrow-in-right"></i>
